@@ -1,0 +1,70 @@
+:root { color-scheme: dark; --ink: #f6eedd; --gold: #ecc987; --night: #04161a; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body {
+  position: relative; overflow: hidden; color: var(--ink);
+  background: radial-gradient(circle at 50% 40%, #12403c, var(--night) 70%);
+  font: 500 17px/1.9 "Card Serif", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: 0; }
+canvas:active { cursor: grabbing; }
+[hidden] { display: none !important; }
+main {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 20px 24px; text-align: center;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(transparent, rgb(3 17 20 / .8) 45%);
+}
+h1, p { margin: 0; text-wrap: balance; }
+h1 { font: 400 clamp(46px, 13.5vw, 64px)/1.1 "Card Script", "Card Serif", "Snell Roundhand", cursive; color: var(--gold); }
+.message { margin-top: 6px; }
+.message span { display: block; }
+.to { font-size: 18px; }
+.from { margin-top: 4px; font-size: 14px; color: #c3cfc4; }
+.controls { margin-top: 14px; display: flex; gap: 10px; justify-content: center; }
+button {
+  pointer-events: auto; min-height: 44px; min-width: 112px; padding: 0 20px; border-radius: 22px;
+  flex: none; white-space: nowrap; font: inherit; font-size: 16px; line-height: 1; color: var(--ink); cursor: pointer;
+  border: 1px solid rgb(236 201 135 / .5); background: rgb(6 32 33 / .72);
+}
+#toggle { background: #a3152c; border-color: #a3152c; }
+/* 音樂: 播放時同一個膠囊裡多出音量滑桿,高度不變,樹才不會跳動 */
+.sound { display: flex; min-width: 0; border: 1px solid rgb(236 201 135 / .5); border-radius: 22px; background: rgb(6 32 33 / .72); }
+.sound button { min-height: 42px; border: 0; background: none; }
+.sound button[aria-pressed="true"] { min-width: 0; padding: 0 10px 0 16px; }
+.sound label { display: flex; align-items: center; gap: 8px; padding-right: 16px; pointer-events: auto; color: var(--gold); }
+.sound svg { flex: none; width: 18px; height: 18px; }
+#volume {
+  --at: 75%; flex: 1 1 96px; width: 96px; min-width: 40px; height: 42px; margin: 0; cursor: pointer;
+  appearance: none; -webkit-appearance: none; border-radius: 8px; touch-action: none;
+  background: linear-gradient(90deg, var(--gold) var(--at), rgb(246 238 221 / .28) var(--at)) center / 100% 4px no-repeat;
+}
+#volume::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+#volume::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+#volume:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.sound:hover, button:hover { border-color: var(--gold); }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  body { line-height: 1.6; font-size: 16px; }
+  main { padding-bottom: 16px; }
+}
+/* 橫向: 字在左,樹在右 */
+@media (min-aspect-ratio: 1/1) {
+  main {
+    right: auto; top: 0; width: 50%; padding: 24px 16px 24px clamp(24px, 7vw, 120px); text-align: left;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    background: linear-gradient(90deg, rgb(3 17 20 / .6), transparent);
+  }
+  h1 { font-size: clamp(40px, 6vw, 96px); white-space: nowrap; }
+  .message { margin-top: clamp(8px, 2vh, 24px); font-size: clamp(16px, 1.6vw, 22px); }
+  .from { margin-top: 10px; font-size: 15px; }
+  .controls { margin-top: clamp(12px, 4vh, 36px); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  body { line-height: 1.5; }
+  main { padding-block: 8px; }
+  h1 { font-size: 40px; }
+  .to { font-size: 15px; }
+  .message { margin-top: 2px; font-size: 15px; }
+  .from { margin-top: 4px; font-size: 13px; }
+  .controls { margin-top: 8px; }
+}
